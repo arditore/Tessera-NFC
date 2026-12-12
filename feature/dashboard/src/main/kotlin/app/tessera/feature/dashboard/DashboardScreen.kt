@@ -201,17 +201,7 @@ private fun DeviceSummary(state: DashboardUiState) {
         add { CapabilityRow(stringResource(R.string.dashboard_hce), caps.hostCardEmulation, supported, notSupported) }
         add { CapabilityRow(stringResource(R.string.dashboard_classic), caps.mifareClassic, supported, notSupported) }
         caps.secureNfcSupported?.let { secure ->
-            add {
-                val value = when {
-                    !secure -> notSupported
-                    caps.secureNfcEnabled == true -> stringResource(R.string.dashboard_on)
-                    else -> stringResource(R.string.dashboard_off_short)
-                }
-                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(stringResource(R.string.dashboard_secure_nfc), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-                    StatusPill(value, tone = if (secure && caps.secureNfcEnabled == true) Tone.Positive else Tone.Neutral)
-                }
-            }
+            add { CapabilityRow(stringResource(R.string.dashboard_secure_nfc), secure, supported, notSupported) }
         }
     }
     Group { rows.forEachIndexed { i, row -> GroupItem(i, rows.size) { row() } } }

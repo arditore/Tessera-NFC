@@ -37,6 +37,4 @@
     <string name="dashboard_secure_nfc">Secure NFC</string>
     <string name="dashboard_supported">Supported</string>
     <string name="dashboard_not_supported">Not supported</string>
-    <string name="dashboard_on">On</string>
-    <string name="dashboard_off_short">Off</string>
 </resources>

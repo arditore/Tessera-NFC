@@ -1,8 +1,13 @@
 package app.tessera
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
@@ -110,7 +115,18 @@ private fun Graph(navController: NavHostController, modifier: Modifier) {
     val openInspector: () -> Unit = { navController.navigate(InspectorRoute()) }
     val openWriter: () -> Unit = { navController.navigateTopLevel(TopLevelDestination.Writer) }
     val back: () -> Unit = { navController.popBackStack() }
-    NavHost(navController = navController, startDestination = DashboardRoute, modifier = modifier) {
+    // Explicit motion: a short slide and fade that reads as intentional, and that the predictive
+    // back gesture reuses, in place of the framework's default shrink-and-fade.
+    val dur = 260
+    NavHost(
+        navController = navController,
+        startDestination = DashboardRoute,
+        modifier = modifier,
+        enterTransition = { fadeIn(tween(dur)) + slideInHorizontally(tween(dur)) { it / 5 } },
+        exitTransition = { fadeOut(tween(dur)) + slideOutHorizontally(tween(dur)) { -it / 5 } },
+        popEnterTransition = { fadeIn(tween(dur)) + slideInHorizontally(tween(dur)) { -it / 5 } },
+        popExitTransition = { fadeOut(tween(dur)) + slideOutHorizontally(tween(dur)) { it / 5 } },
+    ) {
         dashboardScreen(
             DashboardActions(
                 onRead = { navController.navigateTopLevel(TopLevelDestination.Reader) },
