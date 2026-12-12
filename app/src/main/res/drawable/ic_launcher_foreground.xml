@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A tessera, the small tile a mosaic is made of and the token that once served as a ticket,
+     carrying a contactless wave. Built like the Seca icons: one tilted shape with a radial
+     gradient, dark at the heart and bright at the edge, over a darker copy offset up and to
+     the right. Violet rather than Seca's teal, since this app is not part of that suite. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Scaled down so the drawing has the visual weight of the Seca icons around it. -->
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="0.62"
+        android:scaleY="0.62">
+        <group
+            android:pivotX="60"
+            android:pivotY="47"
+            android:rotation="-10">
+            <path
+                android:fillColor="#FF342990"
+                android:pathData="M45,22 L75,22 A11,11 0 0 1 86,33 L86,61 A11,11 0 0 1 75,72 L45,72 A11,11 0 0 1 34,61 L34,33 A11,11 0 0 1 45,22 Z" />
+        </group>
+        <group
+            android:pivotX="50"
+            android:pivotY="61"
+            android:rotation="-10">
+            <path android:pathData="M36,35 L64,35 A12,12 0 0 1 76,47 L76,75 A12,12 0 0 1 64,87 L36,87 A12,12 0 0 1 24,75 L24,47 A12,12 0 0 1 36,35 Z">
+                <aapt:attr name="android:fillColor">
+                    <gradient
+                        android:centerX="40"
+                        android:centerY="70"
+                        android:gradientRadius="46"
+                        android:type="radial">
+                        <item
+                            android:color="#FF3F2BA8"
+                            android:offset="0" />
+                        <item
+                            android:color="#FF6A55E0"
+                            android:offset="0.55" />
+                        <item
+                            android:color="#FFA18FFF"
+                            android:offset="1" />
+                    </gradient>
+                </aapt:attr>
+            </path>
+            <path
+                android:fillColor="#FFFFFFFF"
+                android:pathData="M37,58.4 A2.6,2.6 0 1 1 37,63.6 A2.6,2.6 0 1 1 37,58.4 Z" />
+            <path
+                android:pathData="M43.89,54.21 A9,9 0 0 1 43.89,65.79 M50.02,49.07 A17,17 0 0 1 50.02,70.93 M56.15,43.93 A25,25 0 0 1 56.15,76.07"
+                android:strokeWidth="4.2"
+                android:strokeColor="#FFFFFFFF"
+                android:strokeLineCap="round" />
+        </group>
+    </group>
+</vector>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dashboard_title">Tessera</string>
+    <string name="dashboard_ready">Ready for a tag</string>
+    <string name="dashboard_ready_body">Hold a tag to the phone on any screen to read it.</string>
+    <string name="dashboard_paused">Listening starts when the app is in front</string>
+    <string name="dashboard_off">NFC is off</string>
+    <string name="dashboard_unsupported">No NFC on this phone</string>
+    <string name="dashboard_actions">Start</string>
+    <string name="dashboard_read">Read a tag</string>
+    <string name="dashboard_read_summary">Identify it and show what it holds</string>
+    <string name="dashboard_write">Write a tag</string>
+    <string name="dashboard_write_summary">Links, text, Wi-Fi, contacts and more</string>
+    <string name="dashboard_inspect">Inspect the last tag</string>
+    <string name="dashboard_inspect_summary">Memory, raw bytes, APDU console</string>
+    <string name="dashboard_last_tag">Last tag</string>
+    <plurals name="dashboard_last_tag_records">
+        <item quantity="one">%1$d record · %2$s</item>
+        <item quantity="other">%1$d records · %2$s</item>
+    </plurals>
+    <string name="dashboard_last_tag_no_ndef">No NDEF · %1$s</string>
+    <string name="dashboard_recent">Recent</string>
+    <string name="dashboard_see_all">See the whole history (%1$d)</string>
+    <string name="dashboard_privacy">Privacy</string>
+    <string name="dashboard_offline">Works offline</string>
+    <string name="dashboard_offline_summary">No internet permission: the app cannot connect to anything</string>
+    <string name="dashboard_online">Internet permission present</string>
+    <string name="dashboard_online_summary">This build can connect to the network. Check the privacy page.</string>
+    <string name="dashboard_checking">Checking permissions…</string>
+    <string name="dashboard_private_on">Private scanning on: nothing is recorded</string>
+    <string name="dashboard_history_on">History kept on this phone only</string>
+    <string name="dashboard_history_off">History off: nothing is recorded</string>
+    <string name="dashboard_device">This phone</string>
+    <string name="dashboard_android">Android %1$s (API %2$d)</string>
+    <string name="dashboard_hce">Card emulation</string>
+    <string name="dashboard_classic">MIFARE Classic</string>
+    <string name="dashboard_secure_nfc">Secure NFC</string>
+    <string name="dashboard_supported">Supported</string>
+    <string name="dashboard_not_supported">Not supported</string>
+    <string name="dashboard_on">On</string>
+    <string name="dashboard_off_short">Off</string>
+</resources>

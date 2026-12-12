@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Settings</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_appearance_summary">Theme, colours, black background</string>
+    <string name="settings_scanning">Scanning</string>
+    <string name="settings_scanning_summary">Memory reading, sounds, vibration, screen protection</string>
+    <string name="settings_history">History and storage</string>
+    <string name="settings_history_summary">What is kept, for how long, private scanning</string>
+    <string name="settings_privacy">Privacy</string>
+    <string name="settings_privacy_summary">Network, permissions, dependencies, local data</string>
+    <string name="settings_about">About</string>
+    <string name="settings_about_summary">Version, licence, privacy policy</string>
+
+    <string name="appearance_theme">Theme</string>
+    <string name="appearance_system">System</string>
+    <string name="appearance_light">Light</string>
+    <string name="appearance_dark">Dark</string>
+    <string name="appearance_dynamic">Wallpaper colours</string>
+    <string name="appearance_dynamic_summary">Take the accent colours from the wallpaper</string>
+    <string name="appearance_dynamic_unavailable">Needs Android 12 or later</string>
+    <string name="appearance_palette">Accent</string>
+    <string name="appearance_palette_hint">Used when wallpaper colours are off.</string>
+    <string name="appearance_black">Black background</string>
+    <string name="appearance_black_summary">Pure black in the dark theme, kinder to OLED screens</string>
+    <string name="palette_iris">Iris</string>
+    <string name="palette_lagoon">Lagoon</string>
+    <string name="palette_moss">Moss</string>
+    <string name="palette_dusk">Dusk</string>
+    <string name="palette_slate">Slate</string>
+    <string name="palette_ember">Ember</string>
+
+    <string name="scanning_read_memory">Read memory</string>
+    <string name="scanning_read_memory_summary">Read pages and blocks that need no key (NTAG, Ultralight, ISO 15693). Off: only what Android reports, faster.</string>
+    <string name="scanning_sounds">System sound</string>
+    <string name="scanning_sounds_summary">The sound Android plays when it finds a tag</string>
+    <string name="scanning_haptics">Vibration</string>
+    <string name="scanning_haptics_summary">A short tick when a tag is read or written</string>
+    <string name="scanning_mask">Hide identifiers</string>
+    <string name="scanning_mask_summary">Show UIDs and Wi-Fi passwords only when tapped, for screens other people can see</string>
+    <string name="scanning_secure">Protect the screen</string>
+    <string name="scanning_secure_summary">Block screenshots and screen recording, and blank the app in recent apps</string>
+
+    <string name="history_enabled">Keep a history</string>
+    <string name="history_enabled_summary">A list of scans, on this phone only</string>
+    <string name="history_identifiers">Keep identifiers</string>
+    <string name="history_identifiers_summary">Store each tag\'s UID, encrypted. An identifier can recognise a card, and so the person who carries it. Off removes the ones already kept.</string>
+    <string name="history_contents">Keep tag contents</string>
+    <string name="history_contents_summary">Store the records and memory read, encrypted. Tags can hold addresses or Wi-Fi passwords. Off removes the contents already kept.</string>
+    <string name="history_retention">Delete entries after</string>
+    <string name="history_retention_day">1 day</string>
+    <string name="history_retention_week">1 week</string>
+    <string name="history_retention_month">30 days</string>
+    <string name="history_retention_quarter">90 days</string>
+    <string name="history_retention_forever">Never</string>
+    <string name="history_private">Private scanning</string>
+    <string name="history_private_summary">Nothing is recorded, and the last tag is forgotten as soon as the app leaves the screen</string>
+    <string name="history_clear">Clear history now</string>
+    <plurals name="history_clear_summary">
+        <item quantity="one">%1$d entry · %2$s</item>
+        <item quantity="other">%1$d entries · %2$s</item>
+    </plurals>
+    <string name="history_clear_title">Clear the whole history?</string>
+    <string name="history_clear_body">Every entry is deleted and its encryption key destroyed, so nothing left on the storage can be read back. This cannot be undone.</string>
+    <string name="history_clear_confirm">Clear</string>
+    <string name="history_cancel">Cancel</string>
+    <string name="history_cleared">History cleared and its key destroyed.</string>
+    <string name="history_storage_hint">Metadata (time, kind of tag, sizes, record types) is always kept while history is on. It is stored in the app\'s private database, which Android does not back up.</string>
+
+    <string name="privacy_network">Network</string>
+    <string name="privacy_offline">No internet access</string>
+    <string name="privacy_offline_summary">The app does not hold the INTERNET permission, so Android refuses it any connection. Checked on this installed app just now.</string>
+    <string name="privacy_online">Internet permission present</string>
+    <string name="privacy_online_summary">This build declares the INTERNET permission. Official builds do not: the build fails if it appears.</string>
+    <string name="privacy_network_state_absent">Cannot see network state</string>
+    <string name="privacy_network_state_absent_summary">No ACCESS_NETWORK_STATE permission either.</string>
+    <string name="privacy_network_state_present">Can see network state</string>
+    <string name="privacy_trackers">Trackers and analytics</string>
+    <string name="privacy_trackers_none">None found in this build</string>
+    <plurals name="privacy_trackers_none_summary">
+        <item quantity="one">%1$d library checked against %2$d rules (analytics, crash reporting, ads, Google Play services, network clients) when this APK was built.</item>
+        <item quantity="other">%1$d libraries checked against %2$d rules (analytics, crash reporting, ads, Google Play services, network clients) when this APK was built.</item>
+    </plurals>
+    <plurals name="privacy_trackers_found">
+        <item quantity="one">%1$d forbidden library</item>
+        <item quantity="other">%1$d forbidden libraries</item>
+    </plurals>
+    <string name="privacy_trackers_unknown">No audit in this build</string>
+    <string name="privacy_trackers_unknown_summary">The dependency audit was not packaged, so nothing can be claimed here.</string>
+    <string name="privacy_see_dependencies">See every library</string>
+    <string name="privacy_permissions">Permissions</string>
+    <string name="privacy_permission_granted">Granted</string>
+    <string name="privacy_permission_denied">Not granted</string>
+    <string name="privacy_permission_nfc_title">NFC</string>
+    <string name="privacy_permission_receiver_title">Private broadcasts</string>
+    <string name="privacy_permission_nfc">Talk to NFC tags. The only permission the app needs.</string>
+    <string name="privacy_permission_receiver">Internal to the app: lets its own components signal each other privately. Added by an AndroidX library; it grants no access to anything.</string>
+    <string name="privacy_permission_other">Declared by the app.</string>
+    <string name="privacy_storage">Stored on this phone</string>
+    <string name="privacy_history_entries">History</string>
+    <plurals name="privacy_history_entries_value">
+        <item quantity="one">%1$d entry · %2$s</item>
+        <item quantity="other">%1$d entries · %2$s</item>
+    </plurals>
+    <string name="privacy_settings_file">Settings</string>
+    <string name="privacy_settings_defaults">Nothing saved yet: every setting is at its default</string>
+    <string name="privacy_key">History key</string>
+    <string name="privacy_key_present">In the Android Keystore</string>
+    <string name="privacy_key_absent">None yet (created when something needs sealing)</string>
+    <string name="privacy_retention">Retention</string>
+    <string name="privacy_private_mode">Private scanning</string>
+    <string name="privacy_on">On</string>
+    <string name="privacy_off">Off</string>
+    <string name="privacy_backup">Backups</string>
+    <string name="privacy_backup_value">Excluded from cloud backup and device transfer</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="privacy_policy_summary">What is processed, stored, and how to delete it</string>
+    <string name="privacy_manage_history">History and storage settings</string>
+
+    <string name="dependencies_title">Libraries</string>
+    <string name="dependencies_summary">Every library packaged in this APK, as the build resolved it. None of them may contact a server: the build checks it.</string>
+    <string name="dependencies_none">The dependency list was not packaged with this build.</string>
+
+    <string name="about_version">Version</string>
+    <string name="about_package">Package</string>
+    <string name="about_licence">Licence</string>
+    <string name="about_licence_value">GNU General Public License v3.0 or later</string>
+    <string name="about_purpose">Purpose</string>
+    <string name="about_purpose_value">For educational and professional use. Use it only on tags you own or are allowed to work with.</string>
+    <string name="about_design">Design</string>
+    <string name="about_design_value">Material 3 Expressive. Icons from Material Design (Apache License 2.0).</string>
+    <string name="policy_missing">The privacy policy was not packaged with this build.</string>
+</resources>

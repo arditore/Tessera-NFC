@@ -1,0 +1,27 @@
+Tessera NFC
+Copyright (C) 2026 the Tessera NFC authors
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. See the LICENSE file for the full text.
+
+Third-party material
+--------------------
+
+Material Symbols icon paths
+  The vector path data for the interface icons is taken from Google's Material
+  Symbols set, used under the Apache License, Version 2.0.
+  https://fonts.google.com/icons
+
+Jetpack, Kotlin and Hilt libraries
+  See DEPENDENCIES.md for the full list of libraries the app is built on, each
+  with its purpose. They are the work of their respective authors (the Android
+  Open Source Project, JetBrains and Google) under their own open source
+  licences, chiefly Apache License 2.0.
+
+Design inspiration
+  The launcher icon and the look of the app take visual cues from the Seca suite
+  (a white background with a single tilted gradient glyph). Tessera NFC is not
+  part of that suite: it has its own name and its own violet palette, and shares
+  no code, assets or branding with it.

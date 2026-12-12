@@ -1,0 +1,27 @@
+# Build output
+build/
+.gradle/
+local.properties
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+captures/
+.cxx/
+
+# Keystores and signing (never commit secrets)
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Kotlin compiler work directory
+.kotlin/
+
+# IDE compile output and editor settings
+bin/
+.vscode/

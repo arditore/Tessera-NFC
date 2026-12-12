@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="writer_title">Write</string>
+    <string name="writer_records">Records</string>
+    <string name="writer_record_n">Record %1$d</string>
+    <string name="writer_add_record">Add a record</string>
+    <string name="writer_add_record_title">What should the tag hold?</string>
+    <string name="writer_no_records">No records yet. Add one to start.</string>
+    <string name="writer_move_up">Move up</string>
+    <string name="writer_move_down">Move down</string>
+    <string name="writer_remove">Remove</string>
+    <string name="writer_clear_all">Remove all records</string>
+    <string name="writer_copied_from">Copied from %1$s. Check the records, then write them to another tag.</string>
+    <string name="writer_copied">Copied message. Check the records, then write them to another tag.</string>
+    <string name="writer_preview">Preview</string>
+    <plurals name="writer_preview_size">
+        <item quantity="one">%1$s, %2$d record</item>
+        <item quantity="other">%1$s, %2$d records</item>
+    </plurals>
+    <string name="writer_preview_invalid">Fix the fields marked in red to see the preview.</string>
+    <string name="writer_preview_incomplete">Fill in the record to see the preview and the exact size on the tag.</string>
+    <string name="writer_capacity_known">Compared with the last tag read: %1$s</string>
+    <string name="writer_capacity_unknown">Read a tag first to see whether the message fits. The write checks again on the tag itself.</string>
+    <string name="writer_last_tag_read_only">The last tag read is read-only.</string>
+    <string name="writer_show_bytes">Show the bytes</string>
+    <string name="writer_hide_bytes">Hide the bytes</string>
+    <string name="writer_tools">Tag tools</string>
+    <string name="writer_erase">Erase a tag</string>
+    <string name="writer_erase_summary">Replaces its message with an empty record</string>
+    <string name="writer_format">Format a blank tag</string>
+    <string name="writer_format_summary">Prepares a new tag for NDEF, with no message</string>
+    <string name="writer_write">Write to a tag</string>
+
+    <string name="writer_confirm_write_title">Write to a tag?</string>
+    <plurals name="writer_confirm_write_body">
+        <item quantity="one">%1$s in %2$d record. The next tag you hold to the phone is overwritten, then read back to check every byte. Nothing is written until then.</item>
+        <item quantity="other">%1$s in %2$d records. The next tag you hold to the phone is overwritten, then read back to check every byte. Nothing is written until then.</item>
+    </plurals>
+    <string name="writer_confirm_write">Write</string>
+    <string name="writer_confirm_erase_title">Erase a tag?</string>
+    <string name="writer_confirm_erase_body">The next tag you hold to the phone loses its message for good. Its other memory and its identifier are not touched.</string>
+    <string name="writer_confirm_erase">Erase</string>
+    <string name="writer_confirm_format_title">Format a blank tag?</string>
+    <string name="writer_confirm_format_body">The next blank tag you hold to the phone is formatted for NDEF. A tag that already holds NDEF is left as it is.</string>
+    <string name="writer_confirm_format">Format</string>
+    <string name="writer_cancel">Cancel</string>
+
+    <string name="writer_hold_title">Hold a tag to the phone</string>
+    <string name="writer_hold_write">Writing %1$s as soon as a tag is in range.</string>
+    <string name="writer_hold_erase">Erasing the next tag in range.</string>
+    <string name="writer_hold_format">Formatting the next blank tag in range.</string>
+    <string name="writer_hold_verify">Reading the next tag to compare it with what was written.</string>
+    <string name="writer_hold_remaining">Waiting %1$d s</string>
+
+    <string name="writer_done_written">Written and verified</string>
+    <string name="writer_done_written_body">%1$s on the tag, read back and identical.</string>
+    <string name="writer_done_formatted">Tag formatted and written</string>
+    <string name="writer_done_formatted_body">Android cannot read back a tag in the same tap it formatted it. Tap verify and hold the tag again to check it.</string>
+    <string name="writer_done_erased">Tag erased</string>
+    <string name="writer_done_erased_body">The tag now holds one empty record, checked by reading it back.</string>
+    <string name="writer_done_format_only">Tag formatted</string>
+    <string name="writer_done_format_only_body">It is ready for NDEF. Scan it in Read to check.</string>
+    <string name="writer_done_verified">Verified</string>
+    <string name="writer_done_verified_body">The tag holds exactly the message that was written.</string>
+    <string name="writer_write_another">Write another tag</string>
+    <string name="writer_verify">Verify</string>
+    <string name="writer_done">Done</string>
+    <string name="writer_failed_title">Not written</string>
+    <string name="writer_failed_erase_title">Not erased</string>
+    <string name="writer_failed_format_title">Not formatted</string>
+    <string name="writer_failed_verify_title">Not verified</string>
+    <string name="writer_try_again">Try again</string>
+    <string name="writer_close">Close</string>
+
+    <!-- Fields -->
+    <string name="field_text">Text</string>
+    <string name="field_language">Language</string>
+    <string name="field_language_hint">Code such as en, fr or pt-BR</string>
+    <string name="field_utf16">Encode as UTF-16</string>
+    <string name="field_url">Web address</string>
+    <string name="field_url_hint">https:// is added when left out</string>
+    <string name="field_uri">URI</string>
+    <string name="field_uri_hint">For example tel:+33100000000 or geo:48.85,2.35</string>
+    <string name="field_phone">Phone number</string>
+    <string name="field_email">Email address</string>
+    <string name="field_subject">Subject</string>
+    <string name="field_body">Message</string>
+    <string name="field_latitude">Latitude</string>
+    <string name="field_longitude">Longitude</string>
+    <string name="field_ssid">Network name (SSID)</string>
+    <string name="field_security">Security</string>
+    <string name="field_password">Password</string>
+    <string name="field_password_hint">Written in clear on the tag: anyone who reads it can see it.</string>
+    <string name="field_wifi_open">Open</string>
+    <string name="field_wifi_wpa2">WPA2</string>
+    <string name="field_wifi_mixed">WPA/WPA2</string>
+    <string name="field_name">Name</string>
+    <string name="field_organization">Organization</string>
+    <string name="field_website">Website</string>
+    <string name="field_mime_type">MIME type</string>
+    <string name="field_payload">Payload</string>
+    <string name="field_format_text">Text</string>
+    <string name="field_format_hex">Hex</string>
+    <string name="field_domain">Domain</string>
+    <string name="field_type">Type</string>
+    <string name="field_package">Package name</string>
+    <string name="field_tnf">Type name format</string>
+    <string name="field_record_id">Record ID (hex)</string>
+</resources>

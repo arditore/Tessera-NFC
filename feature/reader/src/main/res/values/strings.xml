@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_title">Read</string>
+    <string name="reader_prompt_title">Hold a tag near your phone</string>
+    <string name="reader_prompt_body">Touch the tag to the back of the phone, near the camera on most models, and keep it still for a second.</string>
+    <string name="reader_reading">Reading… keep the tag still</string>
+    <string name="reader_write_armed">A write is waiting for a tag. The next tag goes to the writer, not here.</string>
+    <string name="reader_failed_lost">The tag left the field before it could be read. Hold it still and try again.</string>
+    <string name="reader_failed_io">The tag could not be read. Try again, holding it flat against the phone.</string>
+    <string name="reader_failed_unsupported">This tag uses a technology Android cannot read.</string>
+    <string name="reader_section_identity">Identity</string>
+    <string name="reader_section_ndef">NDEF message</string>
+    <string name="reader_section_actions">Actions</string>
+    <string name="reader_uid">Identifier (UID)</string>
+    <string name="reader_uid_random">Changes on every read for some cards and phones</string>
+    <string name="reader_type">Type</string>
+    <string name="reader_manufacturer">Manufacturer</string>
+    <string name="reader_identified_by">Identified from %1$s</string>
+    <string name="reader_read_in">Read in %1$d ms</string>
+    <string name="reader_writable">Writable</string>
+    <string name="reader_read_only">Read-only</string>
+    <string name="reader_lockable">Can be locked</string>
+    <string name="reader_ndef_empty">Formatted for NDEF, no message yet.</string>
+    <string name="reader_formatable">Blank tag: it can be formatted for NDEF when you write to it.</string>
+    <string name="reader_no_ndef">No NDEF on this tag. The inspector shows everything else that was read.</string>
+    <string name="reader_inspect">Inspect everything</string>
+    <string name="reader_inspect_summary">Technologies, memory, raw bytes, APDU console</string>
+    <string name="reader_copy_to_tag">Copy to another tag</string>
+    <string name="reader_copy_to_tag_summary">Writes this exact message to the next tag, after you confirm in the writer</string>
+    <string name="reader_copy_report">Copy everything as text</string>
+    <string name="reader_copy_report_summary">Identifier, technologies, records and memory, to the clipboard</string>
+    <string name="reader_clear">Clear</string>
+    <string name="reader_report_label">Tag report</string>
+</resources>

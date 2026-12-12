@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="window_background">#FFFCF8FF</color>
+    <!-- White behind the violet drawing, like the Seca icons it takes after. A launcher icon is
+         drawn by the system before any theme exists, so it cannot follow the palette. -->
+    <color name="ic_launcher_background">#FFFFFFFF</color>
+</resources>

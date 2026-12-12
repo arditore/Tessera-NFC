@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inspector_title">Inspector</string>
+    <string name="inspector_subtitle_history">From the history</string>
+    <string name="inspector_empty_title">No tag to inspect</string>
+    <string name="inspector_empty_body">Read a tag first: everything it gives without a key appears here.</string>
+    <string name="inspector_not_stored_title">Contents were not kept</string>
+    <string name="inspector_not_stored_body">This scan was recorded without its contents. Turn on \"Keep tag contents\" in Settings to inspect future scans from the history.</string>
+    <string name="inspector_tab_overview">Overview</string>
+    <string name="inspector_tab_tech">Technologies</string>
+    <string name="inspector_tab_ndef">NDEF</string>
+    <string name="inspector_tab_memory">Memory</string>
+    <string name="inspector_tab_apdu">APDU</string>
+    <string name="inspector_copy_report">Copy everything as text</string>
+    <string name="inspector_copy_to_tag">Copy to another tag</string>
+    <string name="inspector_report_label">Tag report</string>
+
+    <string name="inspector_chip">Chip</string>
+    <string name="inspector_family">Tag type</string>
+    <string name="inspector_manufacturer">Manufacturer</string>
+    <string name="inspector_basis">Identified from</string>
+    <string name="inspector_uid">Identifier (UID)</string>
+    <plurals name="inspector_uid_length">
+        <item quantity="one">%1$d byte</item>
+        <item quantity="other">%1$d bytes</item>
+    </plurals>
+    <string name="inspector_scanned">Scanned</string>
+    <string name="inspector_duration">Read time</string>
+    <string name="inspector_duration_value">%1$d ms</string>
+    <string name="inspector_unknown">Unknown</string>
+    <string name="inspector_warnings">Warnings</string>
+
+    <string name="inspector_no_ndef">No NDEF message on this tag.</string>
+    <string name="inspector_ndef_type">NDEF type</string>
+    <string name="inspector_ndef_size">Message size</string>
+    <string name="inspector_ndef_capacity">Capacity</string>
+    <string name="inspector_ndef_writable">Writable</string>
+    <string name="inspector_ndef_lockable">Can be made read-only</string>
+    <string name="inspector_yes">Yes</string>
+    <string name="inspector_no">No</string>
+    <string name="inspector_raw_message">Raw message</string>
+    <string name="inspector_record">Record %1$d</string>
+    <string name="inspector_record_flags">Header %1$s · flags %2$s</string>
+    <string name="inspector_record_tnf">TNF</string>
+    <string name="inspector_record_type">Type</string>
+    <string name="inspector_record_id">ID</string>
+    <string name="inspector_record_payload">Payload (%1$s)</string>
+    <string name="inspector_none">none</string>
+
+    <string name="inspector_no_memory">No memory dump: this technology does not give its memory without a key, or reading memory is turned off in Settings.</string>
+    <string name="inspector_memory_summary">%1$s of %2$s %3$s read, %4$s each</string>
+    <string name="inspector_memory_pages">pages</string>
+    <string name="inspector_memory_blocks">blocks</string>
+    <string name="inspector_copy_memory">Copy memory as hex</string>
+    <string name="inspector_memory_label">Memory dump</string>
+    <string name="inspector_unreadable">protected</string>
+    <string name="inspector_role_uid">UID</string>
+    <string name="inspector_role_lock">lock</string>
+    <string name="inspector_role_cc">CC</string>
+    <string name="inspector_role_config">config</string>
+    <string name="inspector_role_trailer">keys and access bits</string>
+    <string name="inspector_role_manufacturer">manufacturer</string>
+    <string name="inspector_classic_title">MIFARE Classic sectors</string>
+    <string name="inspector_classic_body">Each sector is locked by keys. Tessera tries only the three public keys Android itself defines (factory default, MAD and NFC Forum). Sectors with any other key stay closed: no key is guessed. To open your own card, add its key below with Unlock.</string>
+    <string name="inspector_classic_read">Read with public keys</string>
+    <plurals name="inspector_classic_result">
+        <item quantity="one">%1$d sector read, %2$d locked with other keys</item>
+        <item quantity="other">%1$d sectors read, %2$d locked with other keys</item>
+    </plurals>
+    <string name="inspector_classic_unsupported">This phone cannot talk to MIFARE Classic.</string>
+    <string name="inspector_classic_failed">Reading the sectors failed: %1$s. Keep the tag still and try again.</string>
+
+    <string name="inspector_memory_actions">Protected memory</string>
+    <string name="inspector_unlock">Unlock with password</string>
+    <string name="inspector_unlock_key">Unlock with key</string>
+    <string name="inspector_unlock_hint">Pages behind a password are shown as protected. Enter the password you set on this tag to read them. It is used once for this read and never stored.</string>
+    <string name="inspector_unlock_key_hint">Sectors locked with a key you own can be read by entering that key (6 bytes, hex). You can enter several, separated by spaces. Keys are used once and never stored.</string>
+    <string name="inspector_unlock_field">Password (4 bytes, hex)</string>
+    <string name="inspector_unlock_key_field">Key or keys (6 bytes each, hex)</string>
+    <string name="inspector_unlock_confirm">Unlock</string>
+    <plurals name="inspector_unlock_ok">
+        <item quantity="one">Unlocked: %1$d more page can now be read.</item>
+        <item quantity="other">Unlocked: %1$d more pages can now be read.</item>
+    </plurals>
+    <string name="inspector_unlock_nothing_new">The password was accepted. There was no further protected memory to read.</string>
+    <string name="inspector_unlock_wrong">The tag refused that password or key. Check it and try again.</string>
+    <string name="inspector_unlock_nothing">Enter a valid password or key for this tag first.</string>
+    <string name="inspector_unlock_unsupported">This tag\'s protection is not one that opens with a simple password here (for example an Ultralight C 3DES key).</string>
+    <string name="inspector_unlock_notag">Hold the tag to the phone, then unlock.</string>
+    <string name="inspector_unlock_failed">Could not read the memory after authenticating. Hold the tag still and try again.</string>
+
+    <string name="inspector_clone">Copy memory to another tag</string>
+    <string name="inspector_clone_hint">Writes the readable data pages onto a blank tag of the same kind, then reads them back to check. What cannot be reproduced is listed before you confirm.</string>
+    <string name="inspector_clone_title">Copy to another tag?</string>
+    <plurals name="inspector_clone_body">
+        <item quantity="one">%1$d data page (%2$s) will be written to the next tag you hold to the phone, then read back and compared.</item>
+        <item quantity="other">%1$d data pages (%2$s) will be written to the next tag you hold to the phone, then read back and compared.</item>
+    </plurals>
+    <string name="inspector_clone_skip_identity">The serial number, lock and capability pages are part of each tag and are not copied.</string>
+    <string name="inspector_clone_skip_config">The configuration and password pages are left untouched, so the destination is never locked.</string>
+    <plurals name="inspector_clone_skip_unreadable">
+        <item quantity="one">%1$d page could not be read, so it cannot be copied.</item>
+        <item quantity="other">%1$d pages could not be read, so they cannot be copied.</item>
+    </plurals>
+    <string name="inspector_clone_confirm">Copy</string>
+    <string name="inspector_clone_hold_title">Hold the destination tag</string>
+    <string name="inspector_clone_hold_body">Hold a blank tag of the same kind to the phone and keep it still. Its data pages are written, then read back to check every byte.</string>
+    <string name="inspector_clone_done_title">Copy finished</string>
+    <plurals name="inspector_clone_done_ok">
+        <item quantity="one">%1$d page copied and verified byte for byte.</item>
+        <item quantity="other">%1$d pages copied and verified byte for byte.</item>
+    </plurals>
+    <string name="inspector_clone_done_ok_plain">The pages were copied and verified.</string>
+    <string name="inspector_clone_done_partial">Pages verified: %1$d, written: %2$d. These did not match: %3$s. The destination may be smaller or partly locked.</string>
+    <string name="inspector_clone_failed_title">Copy failed</string>
+    <string name="inspector_cancel">Cancel</string>
+    <string name="inspector_close">Close</string>
+
+    <string name="inspector_apdu_intro">Sends commands you type to the card in front of the phone, over ISO-DEP. The card decides what it answers; nothing is sent automatically.</string>
+    <string name="inspector_apdu_unavailable">The console needs an ISO-DEP card read in this session. Read one, keep it on the phone, then come back.</string>
+    <string name="inspector_apdu_command">Command (hex)</string>
+    <string name="inspector_apdu_send">Send</string>
+    <string name="inspector_apdu_presets">Type 4 Tag steps</string>
+    <string name="inspector_apdu_log">Exchanges</string>
+    <string name="inspector_apdu_copy_log">Copy log</string>
+    <string name="inspector_apdu_clear_log">Clear</string>
+    <string name="inspector_apdu_log_label">APDU log</string>
+    <string name="inspector_apdu_response">%1$s · %2$d ms</string>
+    <string name="inspector_apdu_failed">Not sent: %1$s</string>
+    <string name="inspector_apdu_no_tag">no card in this session</string>
+    <string name="inspector_apdu_not_isodep">the card does not speak ISO-DEP</string>
+    <string name="inspector_apdu_unsupported">not supported by this phone</string>
+    <string name="inspector_apdu_tag_lost">the card left the field</string>
+    <string name="inspector_apdu_invalid">not a valid APDU</string>
+    <string name="inspector_apdu_too_long">longer than the card accepts</string>
+    <string name="inspector_apdu_io">the card did not answer</string>
+</resources>

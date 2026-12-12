@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="history_title">History</string>
+    <string name="history_search">Search chips, records, contents</string>
+    <string name="history_all">All</string>
+    <string name="history_clear">Clear history</string>
+    <string name="history_clear_title">Clear the whole history?</string>
+    <string name="history_clear_body">Every entry is deleted and the key that sealed them is destroyed, so nothing left on the storage can be read back. This cannot be undone.</string>
+    <string name="history_clear_confirm">Clear</string>
+    <string name="history_cancel">Cancel</string>
+    <string name="history_empty_title">No scans yet</string>
+    <string name="history_empty_body">Tags you read and write appear here, kept only on this phone.</string>
+    <string name="history_no_match_title">Nothing matches</string>
+    <string name="history_no_match_body">Try other words, or another technology.</string>
+    <string name="history_off_title">History is off</string>
+    <string name="history_off_body">Scans are not recorded. Turn history on in Settings to keep a list on this phone.</string>
+    <string name="history_private_title">Private scanning is on</string>
+    <string name="history_private_body">Nothing is recorded while private scanning is on, whatever the history settings say.</string>
+    <string name="history_kind_read">Read</string>
+    <string name="history_kind_write">Written</string>
+    <string name="history_kind_erase">Erased</string>
+    <string name="history_kind_format">Formatted</string>
+    <plurals name="history_records">
+        <item quantity="one">%1$d record</item>
+        <item quantity="other">%1$d records</item>
+    </plurals>
+    <string name="history_no_ndef">No NDEF</string>
+    <string name="history_metadata_only">Only what kind of tag it was is kept. Contents and identifiers are off in Settings.</string>
+
+    <string name="history_detail_title">Scan</string>
+    <string name="history_detail_when">When</string>
+    <string name="history_detail_kind">Action</string>
+    <string name="history_detail_type">Tag type</string>
+    <string name="history_detail_chip">Chip</string>
+    <string name="history_detail_techs">Technologies</string>
+    <string name="history_detail_size">NDEF message</string>
+    <string name="history_detail_size_value">%1$s of %2$s</string>
+    <string name="history_detail_writable">Writable</string>
+    <string name="history_detail_yes">Yes</string>
+    <string name="history_detail_no">No</string>
+    <string name="history_detail_uid">Identifier (UID)</string>
+    <string name="history_detail_records">Records</string>
+    <string name="history_detail_unreadable">This entry\'s contents were sealed with a key that has since been destroyed. They cannot be read any more.</string>
+    <string name="history_detail_not_kept">The contents of this scan were not kept.</string>
+    <string name="history_detail_inspect">Inspect</string>
+    <string name="history_detail_copy">Copy to another tag</string>
+    <string name="history_detail_delete">Delete</string>
+    <string name="history_detail_delete_title">Delete this entry?</string>
+    <string name="history_detail_delete_body">It is removed from the database and overwritten on storage.</string>
+    <string name="history_detail_missing">This entry no longer exists.</string>
+</resources>

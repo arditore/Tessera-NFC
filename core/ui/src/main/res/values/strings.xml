@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_back">Back</string>
+    <string name="ui_copy">Copy</string>
+    <string name="ui_clear">Clear</string>
+    <string name="ui_cancel">Cancel</string>
+    <string name="ui_show">Show</string>
+    <string name="ui_hide">Hide</string>
+    <string name="ui_tap_to_reveal">Hidden · tap to show</string>
+    <string name="ui_bytes_of">%1$s of %2$s</string>
+    <string name="ui_bytes_free">%1$s free</string>
+    <string name="ui_bytes_over">%1$s too large</string>
+    <string name="ui_today">Today</string>
+    <string name="ui_yesterday">Yesterday</string>
+
+    <!-- NFC status -->
+    <string name="nfc_off_title">NFC is off</string>
+    <string name="nfc_off_body">Turn on NFC to read and write tags.</string>
+    <string name="nfc_open_settings">Open NFC settings</string>
+    <string name="nfc_unsupported_title">This phone has no NFC</string>
+    <string name="nfc_unsupported_body">Tags cannot be read or written on this device. History and settings still work.</string>
+    <string name="nfc_changing_title">NFC is switching…</string>
+    <string name="nfc_ready">Ready to scan</string>
+    <string name="nfc_paused">Paused while the app is in the background</string>
+
+    <!-- Read warnings -->
+    <string name="warning_ndef_read_failed">The tag said it holds NDEF, but its message could not be read.</string>
+    <string name="warning_memory_partial">Part of the memory could not be read: it is protected, or the tag ended.</string>
+    <string name="warning_tag_lost">The tag left the field before everything was read. Hold it still and scan again.</string>
+    <string name="warning_technology_failed">One technology did not answer: %1$s</string>
+    <string name="warning_classic_unsupported">This phone\'s NFC chip cannot talk to MIFARE Classic; only what Android reports is shown.</string>
+    <string name="warning_ndef_malformed">The NDEF message is malformed; what could be parsed is shown.</string>
+
+    <!-- Write outcomes -->
+    <string name="failure_read_only">The tag is read-only. Nothing was written.</string>
+    <string name="failure_too_large">The message (%1$s) does not fit: this tag holds %2$s. Nothing was written.</string>
+    <string name="failure_too_large_short">The message does not fit on this tag. Nothing was written.</string>
+    <string name="failure_not_ndef">This tag cannot hold NDEF (it is not NDEF-formatted nor formatable by Android). Nothing was written.</string>
+    <string name="failure_not_formatted">This tag is blank (not NDEF-formatted). Format it first, or write a message, which formats it.</string>
+    <string name="failure_already_formatted">This tag is already formatted for NDEF. Nothing was changed.</string>
+    <string name="failure_tag_lost">The tag left the field during the operation. It may be partly written: scan it to check, then try again holding it still.</string>
+    <string name="failure_io">The tag did not answer as expected. Hold it still against the NFC antenna and try again.</string>
+    <string name="failure_invalid_message">The message is not valid NDEF. Nothing was written.</string>
+    <string name="failure_format_failed">Formatting failed. The tag may not support NDEF, or may be locked.</string>
+    <string name="failure_mismatch">The write call returned, but reading the tag back gave different bytes. The write is not verified.</string>
+    <string name="failure_expired">No tag was presented in time. Nothing was written.</string>
+    <string name="failure_not_copyable">This tag has no data pages that can be copied this way. Raw copy works on NTAG and Ultralight tags.</string>
+    <string name="failure_wrong_secret">The destination refused the password given for it. Nothing was written.</string>
+
+    <!-- Draft problems -->
+    <string name="problem_no_records">Add at least one record.</string>
+    <string name="problem_empty">Required</string>
+    <string name="problem_invalid_url">Not a web address (http or https)</string>
+    <string name="problem_invalid_uri">Not a URI: it needs a scheme, such as tel: or geo:</string>
+    <string name="problem_invalid_mime">Not a MIME type, such as text/plain</string>
+    <string name="problem_invalid_hex">Not hexadecimal bytes (pairs of digits and letters A to F)</string>
+    <string name="problem_invalid_language">Not a language code, such as en or fr-CA</string>
+    <string name="problem_invalid_domain">Not a domain, such as example.com</string>
+    <string name="problem_invalid_type">Not a valid type</string>
+    <string name="problem_invalid_package">Not a package name, such as com.example.app</string>
+    <string name="problem_must_be_empty">Must be empty for this TNF</string>
+    <string name="problem_too_long">Too long for an NDEF record</string>
+    <string name="problem_reserved_tnf">This TNF cannot be written on its own</string>
+    <string name="problem_invalid_phone">Not a phone number</string>
+    <string name="problem_invalid_email">Not an email address</string>
+    <string name="problem_invalid_coordinate">Out of range, or not a number</string>
+    <string name="problem_invalid_password">8 to 63 characters, or 64 hex digits</string>
+    <string name="problem_invalid_ssid">At most 32 bytes</string>
+    <string name="problem_nothing_to_save">Fill in a name, a phone number or an email address</string>
+
+    <!-- Record kinds -->
+    <string name="kind_text">Text</string>
+    <string name="kind_url">Web link</string>
+    <string name="kind_uri">URI</string>
+    <string name="kind_phone">Phone number</string>
+    <string name="kind_email">Email</string>
+    <string name="kind_sms">Text message</string>
+    <string name="kind_geo">Location</string>
+    <string name="kind_wifi">Wi-Fi network</string>
+    <string name="kind_contact">Contact</string>
+    <string name="kind_mime">MIME data</string>
+    <string name="kind_external">External type</string>
+    <string name="kind_android_app">Android app</string>
+    <string name="kind_custom">Raw record</string>
+
+    <!-- Records -->
+    <string name="record_number">Record %1$d</string>
+    <string name="record_open">Open</string>
+    <string name="record_empty">Empty record</string>
+    <string name="record_empty_body">No content. This is what an erased tag holds.</string>
+    <string name="record_language">Language: %1$s</string>
+    <string name="record_wifi_network">Network</string>
+    <string name="record_wifi_security">Security</string>
+    <string name="record_wifi_password">Password</string>
+    <string name="record_android_app">Opens the Android app</string>
+    <string name="record_title">Title</string>
+    <string name="record_smart_poster">Smart poster</string>
+</resources>
