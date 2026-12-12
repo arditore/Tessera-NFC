@@ -116,10 +116,11 @@
     <string name="inspector_cancel">Cancel</string>
     <string name="inspector_close">Close</string>
 
-    <string name="inspector_apdu_intro">Sends commands you type to the card in front of the phone, over ISO-DEP. The card decides what it answers; nothing is sent automatically.</string>
+    <string name="inspector_apdu_intro">Sends commands you type to the card in front of the phone, over ISO-DEP. The card decides what it answers. Identify card runs a short, read-only discovery sequence for you and names the card.</string>
     <string name="inspector_apdu_unavailable">The console needs an ISO-DEP card read in this session. Read one, keep it on the phone, then come back.</string>
     <string name="inspector_apdu_command">Command (hex)</string>
     <string name="inspector_apdu_send">Send</string>
+    <string name="inspector_apdu_identify">Identify card</string>
     <string name="inspector_apdu_presets">Type 4 Tag steps</string>
     <string name="inspector_apdu_log">Exchanges</string>
     <string name="inspector_apdu_copy_log">Copy log</string>

@@ -41,10 +41,11 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-/** One line of the APDU console: an answer, or why there was none. */
+/** One line of the APDU console: an answer, why there was none, or a note from the auto-probe. */
 sealed interface ConsoleLine {
     data class Exchange(val exchange: ApduExchange) : ConsoleLine
     data class Failed(val command: String, val result: ApduResult.Failed) : ConsoleLine
+    data class Note(val text: String) : ConsoleLine
 }
 
 /** Where a page copy is: nothing, confirming, waiting for the destination tag, or finished. */
@@ -178,6 +179,94 @@ class InspectorViewModel @Inject constructor(
 
     fun clearConsole() = local.update { it.copy(console = emptyList()) }
 
+    /**
+     * Runs a short, read-only discovery sequence and sums up what the card is, so the family and
+     * standard interfaces are named without typing a command. It only asks: who are you, do you
+     * answer the DESFire version query, do you carry a standard NDEF application. It never
+     * authenticates and never guesses a secret.
+     */
+    fun probe() {
+        if (local.value.sending) return
+        local.update { it.copy(sending = true) }
+        viewModelScope.launch {
+            val lines = mutableListOf<ConsoleLine>()
+            val findings = mutableListOf<String>()
+            lines += ConsoleLine.Note("Identifying the card. Keep it still.")
+
+            suspend fun step(label: String, commandHex: String): ApduResult {
+                lines += ConsoleLine.Note(label)
+                val result = sendApdu(commandHex)
+                lines += when (result) {
+                    is ApduResult.Exchanged -> ConsoleLine.Exchange(result.exchange)
+                    is ApduResult.Failed -> ConsoleLine.Failed(commandHex, result)
+                }
+                return result
+            }
+
+            // Does the card answer an inter-industry command at all?
+            step("Checking the card answers (GET CHALLENGE).", "0084000008")
+
+            // MIFARE DESFire names itself through GetVersion, which needs no authentication.
+            val version = step("Asking for a DESFire version.", "9060000000")
+            findings += if (version is ApduResult.Exchanged && version.exchange.sw1 == 0x91 && version.exchange.sw2 == 0xAF) {
+                val frames = mutableListOf(version.exchange.responseDataHex)
+                var guard = 0
+                while (guard++ < 3) {
+                    val next = sendApdu("90AF000000")
+                    if (next !is ApduResult.Exchanged) break
+                    lines += ConsoleLine.Exchange(next.exchange)
+                    frames += next.exchange.responseDataHex
+                    if (!(next.exchange.sw1 == 0x91 && next.exchange.sw2 == 0xAF)) break
+                }
+                describeDesfire(frames)
+            } else {
+                "It is not a MIFARE DESFire card."
+            }
+
+            // The NFC Forum Type 4 application has one fixed identifier; selecting it needs no secret.
+            val ndef = step("Looking for a standard NDEF application.", "00A4040007D276000085010100")
+            findings += if (ndef is ApduResult.Exchanged && ndef.exchange.sw1 == 0x90 && ndef.exchange.sw2 == 0x00) {
+                "It carries a standard NDEF application; open the NDEF tab to read it."
+            } else {
+                "It has no standard NDEF application: its data sits in a proprietary application whose identifier and keys only the issuer holds, so it cannot be read or copied here."
+            }
+
+            lines += ConsoleLine.Note("Summary\n" + findings.joinToString("\n"))
+            local.update { it.copy(sending = false, console = lines + it.console) }
+        }
+    }
+
+    /** Turns one to three DESFire GetVersion frames into a plain sentence; missing fields are skipped. */
+    private fun describeDesfire(framesHex: List<String>): String {
+        val frames = framesHex.mapNotNull(Hex::decodeOrNull)
+        val hardware = frames.getOrNull(0)
+        val software = frames.getOrNull(1)
+        val uidFrame = frames.getOrNull(2)
+        val generation = when (software?.getOrNull(3)?.toInt()?.and(0xFF)) {
+            0x01 -> " EV1"
+            0x12 -> " EV2"
+            0x33 -> " EV3"
+            else -> ""
+        }
+        return buildString {
+            append("It is a MIFARE DESFire").append(generation)
+            hardware?.getOrNull(5)?.let { append(", ").append(storageSize(it.toInt() and 0xFF)) }
+            append(".")
+            uidFrame?.takeIf { it.size >= 7 }?.let { append(" UID ").append(it.copyOfRange(0, 7).toHexUpper()).append(".") }
+            uidFrame?.takeIf { it.size >= 14 }?.let { append(" Made week %02d of 20%02d.".format(bcd(it[12]), bcd(it[13]))) }
+        }
+    }
+
+    private fun storageSize(code: Int): String {
+        val bytes = 1 shl (code shr 1)
+        val about = if (code and 1 == 1) "about " else ""
+        return if (bytes >= 1024) "$about${bytes / 1024} KB" else "$about$bytes B"
+    }
+
+    private fun bcd(byte: Byte): Int = (byte.toInt() and 0xFF).let { (it shr 4) * 10 + (it and 0x0F) }
+
+    private fun ByteArray.toHexUpper(): String = joinToString("") { "%02X".format(it) }
+
     /** Reads the MIFARE Classic sectors that open with Android's public keys, on request only. */
     fun readClassic() {
         if (local.value.classicReading) return
@@ -192,6 +281,7 @@ class InspectorViewModel @Inject constructor(
         when (line) {
             is ConsoleLine.Exchange -> ">> ${line.exchange.commandHex}\n<< ${line.exchange.responseDataHex} %02X%02X (${line.exchange.statusMeaning})".format(line.exchange.sw1, line.exchange.sw2)
             is ConsoleLine.Failed -> ">> ${line.command}\n!! ${line.result.reason.name}${line.result.detail?.let { " ($it)" } ?: ""}"
+            is ConsoleLine.Note -> "# ${line.text}"
         }
     }
 

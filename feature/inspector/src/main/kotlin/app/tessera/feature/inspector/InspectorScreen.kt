@@ -14,6 +14,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LoadingIndicator
@@ -581,13 +582,23 @@ private fun LazyListScope.apdu(state: InspectorUiState, viewModel: InspectorView
             ApduPreset.entries.firstOrNull { state.command.replace(" ", "").equals(it.hex, ignoreCase = true) }?.let {
                 Text(it.explanation, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            FilledTonalButton(
-                onClick = viewModel::send,
-                enabled = state.canSendApdu && !state.sending && state.command.isNotBlank() && state.commandError == null,
-            ) {
-                Icon(FieldIcons.Send, contentDescription = null)
-                Spacer(Modifier.size(8.dp))
-                Text(stringResource(R.string.inspector_apdu_send))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilledTonalButton(
+                    onClick = viewModel::send,
+                    enabled = state.canSendApdu && !state.sending && state.command.isNotBlank() && state.commandError == null,
+                ) {
+                    Icon(FieldIcons.Send, contentDescription = null)
+                    Spacer(Modifier.size(8.dp))
+                    Text(stringResource(R.string.inspector_apdu_send))
+                }
+                OutlinedButton(
+                    onClick = viewModel::probe,
+                    enabled = state.canSendApdu && !state.sending,
+                ) {
+                    Icon(FieldIcons.Search, contentDescription = null)
+                    Spacer(Modifier.size(8.dp))
+                    Text(stringResource(R.string.inspector_apdu_identify))
+                }
             }
         }
     }
@@ -619,6 +630,11 @@ private fun LazyListScope.apdu(state: InspectorUiState, viewModel: InspectorView
                                     MonoBlock(">> " + line.command)
                                     StatusPill(stringResource(R.string.inspector_apdu_failed, line.result.detail ?: failureText(line.result.reason)), tone = Tone.Negative)
                                 }
+                                is ConsoleLine.Note -> Text(
+                                    line.text,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
                             }
                         }
                     }
