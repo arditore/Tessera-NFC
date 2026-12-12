@@ -9,6 +9,7 @@ import android.nfc.NfcAdapter
 import android.nfc.Tag
 import android.nfc.TagLostException
 import android.nfc.tech.IsoDep
+import android.os.SystemClock
 import androidx.core.content.ContextCompat
 import app.tessera.core.common.ApplicationScope
 import app.tessera.core.common.Clock
@@ -108,6 +109,10 @@ class NfcController @Inject constructor(
     private var tag: Tag? = null
     private var isoDep: IsoDep? = null
     private var expiry: Job? = null
+
+    /** The last tag read and when, so a card resting on the phone is not read in a loop; under [radio]. */
+    private var lastTagId: ByteArray? = null
+    private var lastSeenAt = 0L
     private var activity = WeakReference<Activity>(null)
 
     @Volatile
@@ -150,6 +155,8 @@ class NfcController @Inject constructor(
         if (this.activity.get() === activity) this.activity = WeakReference(null)
         runCatching { adapter?.disableReaderMode(activity) }
         _status.value = _status.value.copy(listening = false)
+        // Forget the last read so the same card resting across a return to the app reads afresh.
+        lastTagId = null
     }
 
     private fun enableReaderMode(activity: Activity) {
@@ -208,13 +215,29 @@ class NfcController @Inject constructor(
                 closeIsoDep()
                 tag = discovered
                 _liveTag.value = true
+                val pending = _pending.value
+
+                // Reader mode re-reports a tag left on the phone again and again. With no operation
+                // waiting, treat the same tag seen again within the cooldown as the same contact:
+                // do not read or announce it anew, so a resting card is read once, not in a loop.
+                // Each sighting refreshes the timer, so holding the card keeps it quiet; a real
+                // gap (the card lifted and brought back) reads it again.
+                if (pending == null) {
+                    val now = SystemClock.elapsedRealtime()
+                    val repeat = lastTagId?.contentEquals(discovered.id) == true && now - lastSeenAt < RESCAN_COOLDOWN_MS
+                    lastTagId = discovered.id
+                    lastSeenAt = now
+                    if (repeat) return@withLock
+                }
+
                 val techs = discovered.techList.mapNotNull(TagTechnology::fromAndroidClassName)
                 _events.emit(TagEvent.Detected(techs))
 
-                val pending = _pending.value
                 if (pending != null) {
                     _pending.value = null
                     expiry?.cancel()
+                    // A write changes the tag, so the next sighting should read it afresh.
+                    lastTagId = null
                     _events.emit(TagEvent.OperationFinished(runOperation(discovered, pending)))
                 } else {
                     _events.emit(readTag(discovered))
@@ -404,5 +427,14 @@ class NfcController @Inject constructor(
         } catch (_: IOException) {
         } catch (_: RuntimeException) {
         }
+    }
+
+    private companion object {
+        /**
+         * A tag seen again within this window counts as still resting on the phone, not a new read.
+         * The re-detection loop fires several times a second, well inside this; a deliberate lift and
+         * re-tap leaves the card away for longer, so it reads again.
+         */
+        const val RESCAN_COOLDOWN_MS = 900L
     }
 }
